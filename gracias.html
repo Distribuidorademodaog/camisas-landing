@@ -139,7 +139,7 @@ async function checkStatus() {
     return;
   }
   try {
-    const r = await fetch('https://pedidos.paquetecompleto.com.co/wompi/status/' + encodeURIComponent(ref));
+    const r = await fetch('https://pedidos.camisascolombia.com/wompi/status/' + encodeURIComponent(ref));
     const d = await r.json();
     if (d.status === 'APPROVED') { render('approved', d); return; }
     if (d.status === 'DECLINED' || d.status === 'VOIDED' || d.status === 'ERROR') { render('declined', d); return; }
