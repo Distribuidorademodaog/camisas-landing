@@ -7,9 +7,9 @@
  "country": "CO",
  "packs": [
   {
-   "unidades": 1,
-   "precio_cop": 115000,
-   "precio_por_camisa_cop": 115000
+   "unidades": 2,
+   "precio_cop": 215000,
+   "precio_por_camisa_cop": 107500
   },
   {
    "unidades": 3,

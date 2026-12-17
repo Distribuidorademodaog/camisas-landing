@@ -15,7 +15,7 @@
   },
   {
    "question": "¿Cuanto cuesta un camibuso para hombre?",
-   "answer": "Desde $86.000 por unidad comprando el pack de 5 camibusos, o $98.333 en el pack de 3. El camibuso individual cuesta $115.000. Todos son el mismo algodon pique premium, sin diferencia de calidad entre comprar uno o seis."
+   "answer": "Desde $86.000 por unidad comprando el pack de 5 camibusos, o $98.333 en el pack de 3. En el pack de 2 cada camibuso queda en $107.500. Todos son el mismo algodon pique premium, sin diferencia de calidad entre comprar dos o cinco."
   },
   {
    "question": "¿De que tela son los camibusos?",
@@ -79,7 +79,7 @@
   },
   {
    "question": "¿La talla 3XL cuesta más caro?",
-   "answer": "No. El precio es idéntico en todas las tallas: $115.000 la unidad, $295.000 el pack de 3 y $430.000 el pack de 5. No aplicamos recargo por talla grande."
+   "answer": "No. El precio es idéntico en todas las tallas: $215.000 el pack de 2, $295.000 el pack de 3 y $430.000 el pack de 5. No aplicamos recargo por talla grande."
   },
   {
    "question": "¿Y si pido 3XL y me queda grande?",
@@ -107,7 +107,7 @@
   },
   {
    "question": "¿Cobran recargo por la talla 4XL?",
-   "answer": "No. Vale $115.000 la unidad igual que cualquier otra talla, y en pack de 5 queda en $86.000 por camisa. La talla grande no paga extra en nuestro catálogo."
+   "answer": "No. Vale $215.000 el pack de 2 igual que cualquier otra talla, y en pack de 5 queda en $86.000 por camisa. La talla grande no paga extra en nuestro catálogo."
   },
   {
    "question": "¿Existe la talla 5XL?",
@@ -131,7 +131,7 @@
   },
   {
    "question": "¿Vale más caro por ser la talla más grande?",
-   "answer": "No. Cuesta $115.000 la unidad, exactamente lo mismo que una talla S, y baja a $86.000 por camisa en el pack de 5."
+   "answer": "No. Cuesta $215.000 el pack de 2, exactamente lo mismo que en talla S, y baja a $86.000 por camisa en el pack de 5."
   },
   {
    "question": "¿Que hace que una camisa sea casual y no formal?",
@@ -219,7 +219,7 @@
   },
   {
    "question": "¿Cuanto cuesta una camisa manga corta y hay descuento por pack?",
-   "answer": "La camisa individual cuesta $115.000. El pack de 3 sale a $295.000 ($98.333 cada una) y el pack de 5 a $430.000, es decir $86.000 por camisa, el precio mas bajo. Todas son el mismo algodon pique premium y el envio es gratis en cualquier opcion."
+   "answer": "El pack de 2 cuesta $215.000 ($107.500 cada una). El pack de 3 sale a $295.000 ($98.333 cada una) y el pack de 5 a $430.000, es decir $86.000 por camisa, el precio mas bajo. Todas son el mismo algodon pique premium y el envio es gratis en cualquier opcion."
   },
   {
    "question": "¿El algodon pique manga corta pierde la forma con el uso?",
@@ -375,7 +375,7 @@
   },
   {
    "question": "¿Cuanto cuesta una camisa polo azul marino y como pago?",
-   "answer": "Una unidad cuesta $115.000, el pack de 3 sale a $98.333 cada una y el pack de 5 baja a $86.000 por camisa. Todas son algodon pique premium en tallas S a 5XL, con envio gratis y pago contraentrega: pagas solo cuando recibes la camisa en tu puerta."
+   "answer": "El pack de 2 sale a $107.500 cada una, el pack de 3 sale a $98.333 cada una y el pack de 5 baja a $86.000 por camisa. Todas son algodon pique premium en tallas S a 5XL, con envio gratis y pago contraentrega: pagas solo cuando recibes la camisa en tu puerta."
   },
   {
    "question": "¿Que tono de azul me conviene comprar primero?",
@@ -407,7 +407,7 @@
   },
   {
    "question": "¿Cuanto cuesta una camisa polo barata pero buena?",
-   "answer": "Desde $86.000 por unidad comprando el pack de 5 camisas, o $98.333 en el pack de 3. La camisa individual cuesta $115.000. Todas son el mismo algodon pique premium, sin diferencia de calidad entre comprar una o seis."
+   "answer": "Desde $86.000 por unidad comprando el pack de 5 camisas, o $98.333 en el pack de 3. En el pack de 2 cada camisa queda en $107.500. Todas son el mismo algodon pique premium, sin diferencia de calidad entre comprar dos o cinco."
   },
   {
    "question": "¿Como pueden vender tan barato sin bajar la calidad?",

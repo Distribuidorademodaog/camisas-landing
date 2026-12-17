@@ -6,11 +6,11 @@
 
 Los precios bajan por unidad al crecer el pack. Son los tres únicos packs que existen:
 
-- [Pack Básico — 1 camisa](https://www.camisascolombia.com/): $115.000 COP. $115.000 por camisa.
+- [Pack Básico — 2 camisas](https://www.camisascolombia.com/): $215.000 COP. $107.500 por camisa.
 - [Pack Popular — 3 camisas](https://www.camisascolombia.com/): $295.000 COP. $98.333 por camisa.
 - [Pack Pro — 5 camisas](https://www.camisascolombia.com/): $430.000 COP. $86.000 por camisa, el precio más bajo.
 
-En los packs de 3 y de 5 los colores se eligen uno a uno: no vienen surtidos.
+En todos los packs los colores se eligen uno a uno: no vienen surtidos.
 
 ## Tipos de camisa
 
