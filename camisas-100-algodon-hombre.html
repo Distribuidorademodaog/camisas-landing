@@ -1364,7 +1364,26 @@ body {
   })();
   </script>
 
-  <!-- ═══════ POLO ESTILO PREMIUM (SEO) — colapsable ═══════ -->
+  <!-- CTA CATALOGO -->
+  <style>
+  .cta-catalogo-wrap{text-align:center;padding:28px 20px 10px;}
+  .cta-catalogo{display:inline-flex;align-items:center;gap:12px;padding:18px 36px;background:#0A0A0A;color:#fff;border:2px solid rgba(176,176,176,0.3);border-radius:14px;font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;letter-spacing:0.02em;cursor:pointer;transition:all 0.25s;box-shadow:0 6px 24px rgba(0,0,0,0.12);}
+  .cta-catalogo:hover{background:#1A1A1A;border-color:#B0B0B0;box-shadow:0 8px 32px rgba(0,0,0,0.18);transform:translateY(-2px);}
+  .cta-catalogo .cta-cat-icon{font-size:28px;line-height:1;}
+  .cta-catalogo .cta-cat-arrow{font-size:16px;opacity:0.5;transition:transform 0.25s;}
+  .cta-catalogo:hover .cta-cat-arrow{transform:translateX(4px);opacity:1;}
+  .cta-catalogo-sub{font-family:'Outfit',sans-serif;font-size:12px;color:#888888;margin-top:6px;}
+  </style>
+  <div class="cta-catalogo-wrap">
+    <button class="cta-catalogo" onclick="openCheckout()">
+      <span class="cta-cat-icon">👔</span>
+      Ver Catálogo Completo
+      <span class="cta-cat-arrow">→</span>
+    </button>
+    <div class="cta-catalogo-sub">Elige tu talla y explora todos los diseños disponibles</div>
+  </div>
+
+<!-- ═══════ POLO ESTILO PREMIUM (SEO) — colapsable ═══════ -->
   <div class="blog-toggle-wrap">
     <button class="blog-toggle-btn" id="polosToggleBtn" onclick="togglePolosSection()" aria-expanded="false" aria-controls="polosCollapsible">
       👔 Por qué somos la alternativa premium
