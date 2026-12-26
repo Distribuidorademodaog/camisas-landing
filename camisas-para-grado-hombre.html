@@ -2543,7 +2543,8 @@ async function loadCatalog() {
         id:     file.replace(/\.(jpg|jpeg|png)$/i, '').replace(/[^a-z0-9]/gi, '_'),
         name:   item.nombre.replace(/-/g,' ').replace(/\w/g, c => c.toUpperCase()),
         img:    'https://media.camisascolombia.com/camisas/' + file,
-        tallas: item.tallas
+        tallas: item.tallas,
+        diseno: /cuadros/.test(item.nombre.toLowerCase()) ? 'cuadros' : /rayas/.test(item.nombre.toLowerCase()) ? 'rayas' : 'entero'
       }));
   } catch(e) {
     console.error('Error cargando inventario:', e);
@@ -3267,17 +3268,37 @@ function getBumpsForCustomer() {
 
 // 2.a camisa por $90.000 (2026-12-26): solo a quien compro 1 camisa. Sale del
 // inventario en vivo (CATALOG), filtrada a la talla que eligio; sin esa talla, no se muestra.
-const SEGUNDA_CAMISA = { precioAntes: 120000, precioAhora: 90000 };
+const SEGUNDA_CAMISA_ENTERO  = { precioAntes: 120000, precioAhora: 90000 };
+const SEGUNDA_CAMISA_CUADROS = { precioAntes: 120000, precioAhora: 60000 };
 function bumpSegundaCamisa() {
   if (S.packQty !== 1 || !S.shirts.length || !CATALOG.length) return null;
   const talla = S.shirts[0].talla;
-  const ya = S.shirts[0].camisa;   // nombre de la camisa que ya pidio
+  const ya = S.shirts[0].camisa;
+  const prod = CATALOG.find(c => c.name === ya);
+  const esCuadros = prod && prod.diseno === 'cuadros';
+  const precio = esCuadros ? SEGUNDA_CAMISA_CUADROS : SEGUNDA_CAMISA_ENTERO;
   const variants = CATALOG
     .filter(c => c.name !== ya && variantHasTalla(c.tallas, talla))
     .map(c => ({ id: c.id, name: c.name, img: c.img, tallas: c.tallas }));
   if (!variants.length) return null;
-  return { id: 'bumpCamisa', name: 'Segunda camisa', precioAntes: SEGUNDA_CAMISA.precioAntes,
-           precioAhora: SEGUNDA_CAMISA.precioAhora, variants };
+  return { id: 'bumpCamisa', name: 'Segunda camisa', precioAntes: precio.precioAntes,
+           precioAhora: precio.precioAhora, variants };
+}
+
+function bumpCuadros5XL() {
+  if (S.packQty < 3 || !S.shirts.length || !CATALOG.length) return null;
+  const todo5XL = S.shirts.every(s => s.talla === '5XL');
+  const todoEntero = S.shirts.every(s => {
+    const c = CATALOG.find(x => x.name === s.camisa);
+    return c && c.diseno === 'entero';
+  });
+  if (!todo5XL || !todoEntero) return null;
+  const yaNames = new Set(S.shirts.map(s => s.camisa));
+  const variants = CATALOG
+    .filter(c => c.diseno === 'cuadros' && variantHasTalla(c.tallas, '5XL') && !yaNames.has(c.name))
+    .map(c => ({ id: c.id, name: c.name, img: c.img, tallas: ['5XL'] }));
+  if (!variants.length) return null;
+  return { id: 'bumpCuadros5XL', name: 'Camisa Cuadros', precioAntes: 120000, precioAhora: 60000, variants };
 }
 
 function renderOrderBumps() {
@@ -3289,6 +3310,8 @@ function renderOrderBumps() {
   _customerTalla = customerTalla;
   const _b2 = bumpSegundaCamisa();
   if (_b2) bumps.unshift(_b2);
+  const _bc5 = bumpCuadros5XL();
+  if (_bc5) bumps.unshift(_bc5);
 
   // Reemplaza temporalmente la config global con la filtrada para que selectVariant/addExtraLine
   // solo vean los variants permitidos (la pantalla de gracias se re-renderiza si llega otra venta)
