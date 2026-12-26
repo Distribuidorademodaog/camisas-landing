@@ -14,7 +14,7 @@
 <meta name="bingbot" content="index, follow">
 <meta name="rating" content="general">
 <meta name="distribution" content="global">
-<meta name="theme-color" content="#121C2E">
+<meta name="theme-color" content="#0A0A0A">
 <meta name="format-detection" content="telephone=yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -74,7 +74,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="https://www.camisascolombia.com/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://www.camisascolombia.com/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="https://www.camisascolombia.com/favicon-16.png">
-<link rel="mask-icon" href="https://www.camisascolombia.com/safari-pinned-tab.svg" color="#9A7B3C">
+<link rel="mask-icon" href="https://www.camisascolombia.com/safari-pinned-tab.svg" color="#B0B0B0">
 
 <!-- ═══════ PERFORMANCE: PRECONNECT & PRELOAD ═══════ -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -156,19 +156,19 @@ src="https://www.facebook.com/tr?id=773251872839863&ev=PageView&noscript=1"
 <style>
 :root {
   --ink: #0e0e0e;
-  --ivory: #F5F0E8;
-  --ivory-dark: #EDE7DB;
-  --gold: #9A7B3C;
-  --gold-light: #C4A35A;
-  --gold-bright: #D4B060;
+  --ivory: #F5F5F5;
+  --ivory-dark: #EBEBEB;
+  --gold: #B0B0B0;
+  --gold-light: #D0D0D0;
+  --gold-bright: #E8E8E8;
   --white: #FFFFFF;
-  --muted: #7a7060;
-  --navy: #121C2E;
-  --navy-mid: #1E2D47;
+  --muted: #888888;
+  --navy: #0A0A0A;
+  --navy-mid: #1A1A1A;
   --green: #2A6B46;
   --red-soft: #8B3A3A;
-  --border: rgba(154,123,60,0.2);
-  --border-light: rgba(154,123,60,0.12);
+  --border: rgba(160,160,160,0.25);
+  --border-light: rgba(160,160,160,0.15);
 }
 
 * { margin:0; padding:0; box-sizing:border-box; -webkit-font-smoothing:antialiased; }
@@ -191,19 +191,38 @@ body {
 
 @media (min-width: 768px) {
   body {
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    background: #D8D2C8;
+    display: block;
+    background: var(--ivory);
     min-height: 100vh;
   }
   .phone {
-    max-width: 720px;
-    width: 720px;
+    width: 100% !important;
+    max-width: none !important;
+    box-shadow: none !important;
     border-radius: 0;
-    box-shadow: 0 0 60px rgba(0,0,0,0.25);
     min-height: 100vh;
   }
+  .phone > .sec,
+  .phone > .size-howto,
+  .phone > .carrusel-section,
+  .phone > .blog-toggle-wrap,
+  .phone > .blog-collapsible {
+    padding-left: max(0px, calc((100% - 1120px) / 2));
+    padding-right: max(0px, calc((100% - 1120px) / 2));
+  }
+  .phone > .cc-relacionados {
+    margin-left: max(24px, calc((100% - 1072px) / 2));
+    margin-right: max(24px, calc((100% - 1072px) / 2));
+  }
+  .hero { min-height: 620px; }
+  .hero-content {
+    padding-left: max(24px, calc((100% - 1072px) / 2));
+    max-width: calc(max(24px, calc((100% - 1072px) / 2)) + 560px);
+  }
+  .hero-img { width: 62%; right: 0; }
+  .hero-title { font-size: 64px; }
+  .hero-video-wrap { max-width: 600px; }
+  .cta-gold, .hero-cta { max-width: 520px; margin-left: auto; margin-right: auto; }
   .notch { display: none; }
   .status { display: none; }
 }
@@ -213,7 +232,6 @@ body {
   position: absolute; top:0; left:50%; transform:translateX(-50%);
   width:110px; height:30px; background:#111; border-radius:0 0 18px 18px; z-index:100;
 }
-@media (min-width: 768px) { .notch { display:none; } }
 
 /* ─── STATUS BAR ─── */
 .status {
@@ -262,8 +280,8 @@ body {
 }
 .hero-bg {
   position: absolute; inset:0;
-  background: radial-gradient(ellipse at 30% 0%, rgba(154,123,60,0.12) 0%, transparent 60%),
-              radial-gradient(ellipse at 90% 100%, rgba(154,123,60,0.08) 0%, transparent 50%);
+  background: radial-gradient(ellipse at 30% 0%, rgba(160,160,160,0.12) 0%, transparent 60%),
+              radial-gradient(ellipse at 90% 100%, rgba(160,160,160,0.08) 0%, transparent 50%);
   pointer-events:none;
 }
 .hero-img {
@@ -333,7 +351,7 @@ body {
   margin-bottom: 14px;
   display: flex; align-items:center; justify-content:space-between;
   animation: fadeUp 0.6s 0.4s both;
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(2px);
 }
 .hero-price-left .price-label {
   font-family:'Outfit',sans-serif; font-size:9px; font-weight:500;
@@ -363,7 +381,7 @@ body {
   color: var(--navy); cursor:pointer; letter-spacing:0.04em; text-transform:uppercase;
   display:flex; align-items:center; justify-content:center; gap:10px;
   position:relative; overflow:hidden;
-  box-shadow: 0 8px 30px rgba(154,123,60,0.4);
+  box-shadow: 0 8px 30px rgba(160,160,160,0.4);
   animation: fadeUp 0.6s 0.45s both;
   margin-bottom: 10px;
 }
@@ -560,7 +578,7 @@ body {
 }
 .bcard-icon {
   width:32px; height:32px; border-radius:8px;
-  background:rgba(154,123,60,0.15); border:1px solid var(--border);
+  background:rgba(160,160,160,0.15); border:1px solid var(--border);
   display:flex; align-items:center; justify-content:center;
   font-size:14px; flex-shrink:0;
 }
@@ -611,7 +629,7 @@ body {
 }
 .desac-icon {
   width:36px; height:36px; border-radius:8px; flex-shrink:0;
-  background:rgba(154,123,60,0.1); border:1px solid var(--border);
+  background:rgba(160,160,160,0.1); border:1px solid var(--border);
   display:flex; align-items:center; justify-content:center; font-size:16px;
 }
 .desac-pain-title {
@@ -639,7 +657,7 @@ body {
 }
 .comp-head div:not(:first-child) { border-left:1px solid rgba(255,255,255,0.05); }
 .comp-head .ch-bad { color:rgba(255,255,255,0.25); }
-.comp-head .ch-good { color:var(--gold-bright); background:rgba(154,123,60,0.06); }
+.comp-head .ch-good { color:var(--gold-bright); background:rgba(160,160,160,0.06); }
 .comp-row {
   display:grid; grid-template-columns:1fr 1fr 1fr;
   border-top:1px solid rgba(255,255,255,0.05);
@@ -658,7 +676,7 @@ body {
 .comp-row div:nth-child(3) {
   color:#4fd88a; font-weight:600;
   border-left:1px solid rgba(255,255,255,0.05);
-  background:rgba(154,123,60,0.04); font-size:11px;
+  background:rgba(160,160,160,0.04); font-size:11px;
 }
 .comp-row:nth-child(odd) { background:rgba(255,255,255,0.01); }
 
@@ -667,7 +685,7 @@ body {
   margin:14px 24px 0;
   border:1px solid var(--border);
   border-radius:12px; padding:16px;
-  background:rgba(154,123,60,0.06);
+  background:rgba(160,160,160,0.06);
 }
 .reframe-q {
   font-family:'Cormorant Garamond',serif; font-size:17px; font-weight:600;
@@ -713,7 +731,7 @@ body {
   flex-shrink:0;
 }
 .tav-light { background:var(--navy); color:white; }
-.tav-dark { background:rgba(154,123,60,0.2); border:1px solid var(--border); color:var(--gold-bright); }
+.tav-dark { background:rgba(160,160,160,0.2); border:1px solid var(--border); color:var(--gold-bright); }
 .tcard-name {
   font-family:'Outfit',sans-serif; font-size:13px; font-weight:600;
 }
@@ -742,7 +760,7 @@ body {
   padding:7px 10px; border-radius:6px;
   font-family:'Outfit',sans-serif; font-size:10.5px;
 }
-.tp-light { background:#F5F0E8; color:#4a5568; }
+.tp-light { background:#F5F5F5; color:#4a5568; }
 .tp-dark { background:rgba(255,255,255,0.05); color:rgba(255,255,255,0.4); }
 .tp-bold-light { color:var(--navy); font-weight:600; }
 .tp-bold-dark { color:var(--gold-bright); font-weight:600; }
@@ -772,7 +790,7 @@ body {
 }
 .pack-featured {
   background:var(--navy); border:1px solid var(--gold);
-  box-shadow:0 8px 40px rgba(154,123,60,0.2);
+  box-shadow:0 8px 40px rgba(160,160,160,0.2);
   position:relative;
 }
 .pack-badge {
@@ -780,7 +798,7 @@ body {
   background:linear-gradient(135deg, var(--gold), var(--gold-bright));
   color:var(--navy); font-family:'Outfit',sans-serif; font-size:10px; font-weight:700;
   padding:4px 14px; border-radius:99px; white-space:nowrap; letter-spacing:0.04em;
-  box-shadow:0 4px 14px rgba(154,123,60,0.4);
+  box-shadow:0 4px 14px rgba(160,160,160,0.4);
 }
 .pack-inner { padding:18px; }
 .pack-inner.featured-inner { padding-top:22px; }
@@ -859,7 +877,7 @@ body {
 }
 .pb-gold {
   background:linear-gradient(135deg,var(--gold),var(--gold-bright));
-  color:var(--navy); box-shadow:0 4px 20px rgba(154,123,60,0.35);
+  color:var(--navy); box-shadow:0 4px 20px rgba(160,160,160,0.35);
 }
 .pb-subtle {
   background:transparent; border:1px solid rgba(255,255,255,0.15); color:rgba(255,255,255,0.6);
@@ -876,7 +894,7 @@ body {
   border:1px solid rgba(255,255,255,0.07); border-radius:10px; overflow:hidden;
   cursor:pointer; transition:border-color 0.2s;
 }
-.faq-item.open { border-color:rgba(154,123,60,0.4); }
+.faq-item.open { border-color:rgba(160,160,160,0.4); }
 .faq-q {
   padding:13px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px;
 }
@@ -902,7 +920,7 @@ body {
 .faq-a-inner strong { color:rgba(255,255,255,0.8); font-weight:500; }
 .faq-whatsapp {
   margin:16px 24px 0;
-  background:rgba(154,123,60,0.08); border:1px solid var(--border);
+  background:rgba(160,160,160,0.08); border:1px solid var(--border);
   border-radius:10px; padding:14px 16px;
   display:flex; align-items:center; gap:12px;
 }
@@ -922,7 +940,7 @@ body {
   color:var(--navy); border:none; border-radius:8px; padding:16px;
   font-family:'Outfit',sans-serif; font-size:14px; font-weight:700;
   letter-spacing:0.05em; text-transform:uppercase; cursor:pointer;
-  box-shadow:0 6px 24px rgba(154,123,60,0.35);
+  box-shadow:0 6px 24px rgba(160,160,160,0.35);
 }
 .cta-icon {
   background:rgba(14,14,14,0.12); width:26px; height:26px; border-radius:50%;
@@ -965,62 +983,62 @@ body {
 /* ENVIOS POR CIUDAD (solo aparece en paginas /camisas-polo-CITY) */
 .city-section { padding:28px 0 36px; background:var(--ivory); }
 .city-section .sec-head { padding:0 24px 18px; }
-.city-section .sec-title em { color:#9A7B3C; font-style:normal; }
+.city-section .sec-title em { color:#B0B0B0; font-style:normal; }
 .city-section .city-intro { font-size:13.5px; line-height:1.65; max-width:580px; margin:14px auto 0; color:#5a5448; padding:0 18px; text-align:left; }
 .city-block { background:white; border-radius:14px; padding:18px; margin:12px 18px 0; max-width:560px; box-sizing:border-box; box-shadow:0 3px 14px rgba(0,0,0,0.06); }
-.city-block-title { font-family:'Outfit',sans-serif; font-size:15px; font-weight:700; color:#0e1828; margin:0 0 12px; line-height:1.3; }
+.city-block-title { font-family:'Outfit',sans-serif; font-size:15px; font-weight:700; color:#0A0A0A; margin:0 0 12px; line-height:1.3; }
 .city-block > p { font-family:'Outfit',sans-serif; font-size:13px; color:#5a5448; line-height:1.6; margin:0 0 8px; }
 .city-block small { display:block; margin-top:8px; font-size:11px; color:#8a7d6b; font-style:italic; }
 .city-testimonials { display:flex; flex-direction:column; gap:12px; }
-.city-testi { padding:12px 14px; background:#faf7f1; border-radius:10px; border-left:3px solid #C4A35A; }
-.city-testi .city-stars { color:#C4A35A; font-size:12px; letter-spacing:2px; margin-bottom:6px; display:block; }
+.city-testi { padding:12px 14px; background:#F8F8F8; border-radius:10px; border-left:3px solid #D0D0D0; }
+.city-testi .city-stars { color:#D0D0D0; font-size:12px; letter-spacing:2px; margin-bottom:6px; display:block; }
 .city-testi .city-quote { font-style:italic; font-size:13px; color:#4a443a; margin:0; line-height:1.55; font-family:'Outfit',sans-serif; }
-.city-testi .city-author { font-size:11.5px; color:#7a7060; margin:6px 0 0; font-weight:500; font-family:'Outfit',sans-serif; }
+.city-testi .city-author { font-size:11.5px; color:#888888; margin:6px 0 0; font-weight:500; font-family:'Outfit',sans-serif; }
 .city-faqs { display:flex; flex-direction:column; gap:0; }
 .city-faq { padding:12px 0; border-bottom:1px solid #f0ece4; }
 .city-faq:last-child { border-bottom:none; padding-bottom:0; }
 .city-faq:first-child { padding-top:0; }
-.city-faq strong { display:block; font-size:13px; color:#0e1828; margin-bottom:6px; font-family:'Outfit',sans-serif; font-weight:700; line-height:1.4; }
+.city-faq strong { display:block; font-size:13px; color:#0A0A0A; margin-bottom:6px; font-family:'Outfit',sans-serif; font-weight:700; line-height:1.4; }
 .city-faq p { font-size:12.5px; color:#5a5448; line-height:1.6; margin:0; font-family:'Outfit',sans-serif; }
-.city-cta-block { background:#0e1828; color:#f5f0e8; border-radius:14px; padding:18px; margin:14px 18px 0; max-width:560px; box-sizing:border-box; text-align:center; }
+.city-cta-block { background:#0A0A0A; color:#F5F5F5; border-radius:14px; padding:18px; margin:14px 18px 0; max-width:560px; box-sizing:border-box; text-align:center; }
 .city-cta-block p { font-size:13px; line-height:1.6; margin:0; font-family:'Outfit',sans-serif; }
-.city-cta-block strong { color:#C4A35A; }
+.city-cta-block strong { color:#D0D0D0; }
 
 /* CIUDADES ATENDIDAS - footer con cross-linking SEO */
 .cities-footer { background:var(--ivory); padding:24px 18px 32px; }
-.cities-footer-title { font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:600; color:#0e1828; text-align:center; margin:8px 0 14px; line-height:1.3; }
+.cities-footer-title { font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:600; color:#0A0A0A; text-align:center; margin:8px 0 14px; line-height:1.3; }
 .cities-footer-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; max-width:480px; margin:0 auto 14px; }
 @media (min-width:480px) { .cities-footer-grid { grid-template-columns:repeat(3,1fr); } }
-.cities-footer-grid a { display:block; padding:10px 12px; background:white; border-radius:8px; text-decoration:none; color:#0e1828; font-family:'Outfit',sans-serif; font-size:13px; font-weight:600; text-align:center; box-shadow:0 1px 4px rgba(0,0,0,0.05); transition:background 0.15s, color 0.15s; border:1px solid rgba(0,0,0,0.04); }
-.cities-footer-grid a:hover { background:#0e1828; color:#C4A35A; }
+.cities-footer-grid a { display:block; padding:10px 12px; background:white; border-radius:8px; text-decoration:none; color:#0A0A0A; font-family:'Outfit',sans-serif; font-size:13px; font-weight:600; text-align:center; box-shadow:0 1px 4px rgba(0,0,0,0.05); transition:background 0.15s, color 0.15s; border:1px solid rgba(0,0,0,0.04); }
+.cities-footer-grid a:hover { background:#0A0A0A; color:#D0D0D0; }
 .cities-footer-note { text-align:center; font-family:'Outfit',sans-serif; font-size:12px; color:#5a5448; max-width:520px; margin:0 auto; line-height:1.55; }
-.cities-footer-note strong { color:#0e1828; font-weight:700; }
+.cities-footer-note strong { color:#0A0A0A; font-weight:700; }
 .cities-footer-subtitle { text-align:center; font-family:'Outfit',sans-serif; font-size:13px; color:#5a5448; max-width:520px; margin:0 auto 14px; line-height:1.55; padding:0 8px; }
-.cities-footer-cta { display:block; max-width:520px; margin:14px auto 0; padding:14px 18px; background:#0e1828; color:#C4A35A; border-radius:12px; text-align:center; font-family:'Outfit',sans-serif; font-size:13px; font-weight:600; }
+.cities-footer-cta { display:block; max-width:520px; margin:14px auto 0; padding:14px 18px; background:#0A0A0A; color:#D0D0D0; border-radius:12px; text-align:center; font-family:'Outfit',sans-serif; font-size:13px; font-weight:600; }
 .cities-footer-cta strong { display:block; font-family:'Cormorant Garamond',serif; font-size:18px; color:white; margin-bottom:4px; font-weight:600; }
 
 /* HOWTO - Como elegir tu talla */
-.size-howto { background:#f5f0e8; padding:32px 18px 36px; }
+.size-howto { background:#F5F5F5; padding:32px 18px 36px; }
 .size-howto .sec-head { padding:0 6px 6px; }
-.size-howto .sec-title em { color:#9A7B3C; font-style:normal; }
+.size-howto .sec-title em { color:#B0B0B0; font-style:normal; }
 .howto-steps { list-style:none; padding:0; margin:18px auto 0; max-width:560px; counter-reset:howto; }
 .howto-steps li { display:flex; gap:14px; align-items:flex-start; padding:14px 0; border-bottom:1px solid rgba(0,0,0,0.08); }
 .howto-steps li:last-child { border-bottom:none; }
-.howto-num { width:38px; height:38px; flex-shrink:0; background:#0e1828; color:#C4A35A; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Cormorant Garamond',serif; font-size:19px; font-weight:700; line-height:1; }
+.howto-num { width:38px; height:38px; flex-shrink:0; background:#0A0A0A; color:#D0D0D0; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Cormorant Garamond',serif; font-size:19px; font-weight:700; line-height:1; }
 .howto-content { flex:1; }
-.howto-content strong { display:block; font-family:'Outfit',sans-serif; font-size:14px; color:#0e1828; margin-bottom:4px; font-weight:700; line-height:1.3; }
+.howto-content strong { display:block; font-family:'Outfit',sans-serif; font-size:14px; color:#0A0A0A; margin-bottom:4px; font-weight:700; line-height:1.3; }
 .howto-content p { font-family:'Outfit',sans-serif; font-size:13px; color:#5a5448; margin:0; line-height:1.55; }
 .blog-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:6px 24px 0; }
 @media (max-width:520px){ .blog-grid { grid-template-columns:1fr; } }
 .blogcard { display:flex; flex-direction:column; gap:5px; background:#fff; border:1px solid var(--border,#e6ddd0); border-radius:12px; padding:14px 15px; text-decoration:none; box-shadow:0 1px 4px rgba(0,0,0,0.04); transition:transform .15s, box-shadow .15s, border-color .15s; }
-.blogcard:hover { transform:translateY(-2px); box-shadow:0 6px 18px rgba(0,0,0,0.08); border-color:#C4A35A; }
-.blogcard-cat { font-family:'Outfit',sans-serif; font-size:9.5px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#C4A35A; }
-.blogcard-title { font-family:'Cormorant Garamond',serif; font-size:17px; line-height:1.2; font-weight:700; color:#121C2E; margin:0; }
+.blogcard:hover { transform:translateY(-2px); box-shadow:0 6px 18px rgba(0,0,0,0.08); border-color:#D0D0D0; }
+.blogcard-cat { font-family:'Outfit',sans-serif; font-size:9.5px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#D0D0D0; }
+.blogcard-title { font-family:'Cormorant Garamond',serif; font-size:17px; line-height:1.2; font-weight:700; color:#0A0A0A; margin:0; }
 .blogcard-desc { font-family:'Outfit',sans-serif; font-size:12px; line-height:1.5; color:#6b6357; margin:0; }
-.blogcard-more { font-family:'Outfit',sans-serif; font-size:11.5px; font-weight:600; color:#9A7B3C; margin-top:2px; }
+.blogcard-more { font-family:'Outfit',sans-serif; font-size:11.5px; font-weight:600; color:#B0B0B0; margin-top:2px; }
 /* Toggle colapsable Blog */
-.blog-toggle-wrap { background:var(--ivory,#F5F0E8); padding:22px 18px 26px; text-align:center; }
-.blog-toggle-btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:14px 26px; background:#0e1828; color:#C4A35A; border:none; border-radius:12px; font-family:'Outfit',sans-serif; font-size:14px; font-weight:700; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,0.08); transition:transform 0.15s, box-shadow 0.15s; }
+.blog-toggle-wrap { background:var(--ivory,#F5F5F5); padding:22px 18px 26px; text-align:center; }
+.blog-toggle-btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:14px 26px; background:#0A0A0A; color:#D0D0D0; border:none; border-radius:12px; font-family:'Outfit',sans-serif; font-size:14px; font-weight:700; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,0.08); transition:transform 0.15s, box-shadow 0.15s; }
 .blog-toggle-btn:hover { transform:translateY(-1px); box-shadow:0 6px 18px rgba(0,0,0,0.12); }
 .blog-toggle-arrow { display:inline-block; transition:transform 0.3s ease; font-size:12px; }
 .blog-toggle-btn.open .blog-toggle-arrow { transform:rotate(180deg); }
@@ -1103,7 +1121,7 @@ body {
 .pkx-sub{font-family:'Outfit',sans-serif;font-size:12px;color:var(--muted);margin-top:8px;}
 .pkx-wrap{padding:26px 16px 0;gap:14px;}
 .pkx-card{position:relative;border-radius:16px;font-family:'Outfit',sans-serif;}
-.pkx-hero{background:linear-gradient(160deg,#1E2D47 0%,#121C2E 62%);border:2px solid var(--gold-bright);padding:30px 20px 20px;color:#fff;box-shadow:0 18px 40px rgba(18,28,46,.38),0 0 0 5px rgba(212,176,96,.16);}
+.pkx-hero{background:linear-gradient(160deg,#1A1A1A 0%,#0A0A0A 62%);border:2px solid var(--gold-bright);padding:30px 20px 20px;color:#fff;box-shadow:0 18px 40px rgba(10,10,10,.38),0 0 0 5px rgba(176,176,176,.16);}
 .pkx-ribbon{position:absolute;top:-15px;left:50%;transform:translateX(-50%);white-space:nowrap;background:linear-gradient(135deg,var(--gold-light),var(--gold-bright));color:var(--navy);font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:7px 18px;border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.28);}
 .pkx-hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;}
 .pkx-label{font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-bright);margin-bottom:4px;}
@@ -1117,11 +1135,11 @@ body {
 .pkx-perks{list-style:none;margin:16px 0 18px;padding:14px 0 0;border-top:1px solid rgba(255,255,255,.12);display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;}
 .pkx-perks li{font-size:12px;line-height:1.3;color:rgba(255,255,255,.85);display:flex;gap:6px;}
 .pkx-perks li::before{content:'\2713';color:#4fd88a;font-weight:700;}
-.pack-btn.pkx-btn-main{background:linear-gradient(135deg,var(--gold-light),var(--gold-bright));color:var(--navy);font-size:15px;padding:17px 14px;border-radius:10px;box-shadow:0 8px 24px rgba(212,176,96,.4);animation:pkxPulse 2.4s ease-in-out infinite;}
+.pack-btn.pkx-btn-main{background:linear-gradient(135deg,var(--gold-light),var(--gold-bright));color:var(--navy);font-size:15px;padding:17px 14px;border-radius:10px;box-shadow:0 8px 24px rgba(176,176,176,.4);animation:pkxPulse 2.4s ease-in-out infinite;}
 @keyframes pkxPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.025);}}
 @media (prefers-reduced-motion:reduce){.pack-btn.pkx-btn-main{animation:none;}}
 .pkx-duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px;}
-.pkx-mini{background:#fff;border:1px solid rgba(18,28,46,.14);padding:16px 12px 12px;text-align:center;display:flex;flex-direction:column;box-shadow:0 4px 14px rgba(18,28,46,.06);}
+.pkx-mini{background:#fff;border:1px solid rgba(10,10,10,.14);padding:16px 12px 12px;text-align:center;display:flex;flex-direction:column;box-shadow:0 4px 14px rgba(10,10,10,.06);}
 .pkx-mini .pkx-label{color:var(--gold);}
 .pkx-mini .pkx-name{font-size:25px;color:var(--navy);}
 .pkx-mini .pkx-price{font-size:31px;color:var(--navy);display:block;margin-top:10px;}
@@ -1183,7 +1201,7 @@ body {
   </div>
 
   <!-- VIDEO TELA (embebido, cerca del hero) -->
-  <style>.hero-video-wrap{max-width:340px;margin:16px auto 0;padding:0 20px;}.hero-video{width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,0.18);background:#0e1828;}.hero-video-cap{text-align:center;font-family:'Outfit',sans-serif;font-size:11.5px;color:#7a7060;margin-top:8px;}</style>
+  <style>.hero-video-wrap{max-width:340px;margin:16px auto 0;padding:0 20px;}.hero-video{width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,0.18);background:#0A0A0A;}.hero-video-cap{text-align:center;font-family:'Outfit',sans-serif;font-size:11.5px;color:#888888;margin-top:8px;}</style>
   <div class="hero-video-wrap">
     <video class="hero-video lazyv" data-src="video.mp4" muted loop playsinline preload="none" poster="https://media.camisascolombia.com/landing/hero-camisa.webp"></video>
     <div class="hero-video-cap">👀 Mira la tela y el tacto real — sin filtros</div>
@@ -1192,11 +1210,11 @@ body {
   <!-- CAMISAS HOMBRE COLOMBIA (contenido nacional unico) -->
   <style>
   .nal { padding:8px 24px 4px; max-width:760px; margin:0 auto; font-family:'Outfit',sans-serif; color:#2b2b2b; }
-  .nal h2 { font-family:'Cormorant Garamond',serif; font-size:26px; line-height:1.15; color:#121C2E; margin:26px 0 8px; font-weight:700; }
-  .nal h3 { font-family:'Outfit',sans-serif; font-size:15px; color:#121C2E; margin:16px 0 4px; font-weight:600; }
+  .nal h2 { font-family:'Cormorant Garamond',serif; font-size:26px; line-height:1.15; color:#0A0A0A; margin:26px 0 8px; font-weight:700; }
+  .nal h3 { font-family:'Outfit',sans-serif; font-size:15px; color:#0A0A0A; margin:16px 0 4px; font-weight:600; }
   .nal p { font-size:14.5px; line-height:1.75; margin:0 0 12px; }
   .nal ul { font-size:14.5px; line-height:1.7; padding-left:20px; margin:0 0 12px; }
-  .nal a { color:#9A7B3C; font-weight:600; text-decoration:none; }
+  .nal a { color:#B0B0B0; font-weight:600; text-decoration:none; }
   .nal a:hover { text-decoration:underline; }
   .nal-faq { border-top:1px solid #e6ddd0; padding-top:10px; margin-top:8px; }
   .nal-cities { font-size:13.5px; line-height:1.9; }
@@ -1421,14 +1439,14 @@ body {
           <thead>
             <tr>
               <th style="background:#1a2a4a;color:#fff;padding:10px 8px;text-align:left;font-weight:600;font-size:11px;letter-spacing:0.05em;border-radius:6px 0 0 0;">MEDIDA</th>
-              <th style="background:#1a2a4a;color:#C4A35A;padding:10px 6px;text-align:center;font-weight:700;">S</th>
-              <th style="background:#1a2a4a;color:#C4A35A;padding:10px 6px;text-align:center;font-weight:700;">M</th>
-              <th style="background:#1a2a4a;color:#C4A35A;padding:10px 6px;text-align:center;font-weight:700;">L</th>
-              <th style="background:#1a2a4a;color:#C4A35A;padding:10px 6px;text-align:center;font-weight:700;">XL</th>
-              <th style="background:#1a2a4a;color:#C4A35A;padding:10px 6px;text-align:center;font-weight:700;">XXL</th>
-              <th style="background:#1a2a4a;color:#C4A35A;padding:10px 6px;text-align:center;font-weight:700;">3XL</th>
-              <th style="background:#1a2a4a;color:#C4A35A;padding:10px 6px;text-align:center;font-weight:700;">4XL</th>
-              <th style="background:#1a2a4a;color:#C4A35A;padding:10px 6px;text-align:center;font-weight:700;border-radius:0 6px 0 0;">5XL</th>
+              <th style="background:#1a2a4a;color:#D0D0D0;padding:10px 6px;text-align:center;font-weight:700;">S</th>
+              <th style="background:#1a2a4a;color:#D0D0D0;padding:10px 6px;text-align:center;font-weight:700;">M</th>
+              <th style="background:#1a2a4a;color:#D0D0D0;padding:10px 6px;text-align:center;font-weight:700;">L</th>
+              <th style="background:#1a2a4a;color:#D0D0D0;padding:10px 6px;text-align:center;font-weight:700;">XL</th>
+              <th style="background:#1a2a4a;color:#D0D0D0;padding:10px 6px;text-align:center;font-weight:700;">XXL</th>
+              <th style="background:#1a2a4a;color:#D0D0D0;padding:10px 6px;text-align:center;font-weight:700;">3XL</th>
+              <th style="background:#1a2a4a;color:#D0D0D0;padding:10px 6px;text-align:center;font-weight:700;">4XL</th>
+              <th style="background:#1a2a4a;color:#D0D0D0;padding:10px 6px;text-align:center;font-weight:700;border-radius:0 6px 0 0;">5XL</th>
             </tr>
           </thead>
           <tbody>
@@ -1610,7 +1628,7 @@ body {
       Pago contraentrega · Sin pagar nada por adelantado · Entrega 1-6 días según tu municipio
     </div>
     <p style="text-align:center;margin-top:18px;font-family:'Outfit',sans-serif;font-size:13px;">
-      📖 ¿Quieres saber más sobre camisas polo? Lee nuestro <a href="/blog" style="color:#9A7B3C;font-weight:700;text-decoration:underline;">Blog</a> o explora las <a href="/guias" style="color:#9A7B3C;font-weight:700;text-decoration:underline;">Guías organizadas por tema →</a>
+      📖 ¿Quieres saber más sobre camisas polo? Lee nuestro <a href="/blog" style="color:#B0B0B0;font-weight:700;text-decoration:underline;">Blog</a> o explora las <a href="/guias" style="color:#B0B0B0;font-weight:700;text-decoration:underline;">Guías organizadas por tema →</a>
     </p>
   </div>
   </div>
@@ -1653,22 +1671,22 @@ body {
 .co-overlay.active { display:flex; justify-content:center; align-items:flex-start; }
 .co-wrap {
   width:100%; max-width:390px; min-height:100dvh;
-  background:#F5F0E8; display:flex; flex-direction:column; position:relative;
+  background:#F5F5F5; display:flex; flex-direction:column; position:relative;
 }
 
 /* PROGRESS */
 .co-prog {
-  background:#0e1828; padding:14px 20px 12px;
+  background:#0A0A0A; padding:14px 20px 12px;
   position:sticky; top:0; z-index:10;
-  border-bottom:1px solid rgba(154,123,60,0.15);
+  border-bottom:1px solid rgba(160,160,160,0.15);
 }
 .co-prog-steps { display:flex; gap:5px; margin-bottom:10px; }
 .co-prog-step {
   flex:1; height:3px; border-radius:99px;
   background:rgba(255,255,255,0.1); transition:background 0.4s;
 }
-.co-prog-step.done { background:#9A7B3C; }
-.co-prog-step.act  { background:#C4A35A; }
+.co-prog-step.done { background:#B0B0B0; }
+.co-prog-step.act  { background:#D0D0D0; }
 .co-prog-row {
   display:flex; justify-content:space-between; align-items:center;
 }
@@ -1688,19 +1706,19 @@ body {
 
 /* DARK HEADER */
 .co-head {
-  background:#0e1828; padding:26px 24px 20px;
+  background:#0A0A0A; padding:26px 24px 20px;
 }
 .co-kicker {
   font-family:'Outfit',sans-serif; font-size:9px; font-weight:600;
-  color:#9A7B3C; text-transform:uppercase; letter-spacing:0.15em;
+  color:#B0B0B0; text-transform:uppercase; letter-spacing:0.15em;
   margin-bottom:6px; display:flex; align-items:center; gap:8px;
 }
-.co-kicker::before { content:''; display:block; width:18px; height:1px; background:#9A7B3C; }
+.co-kicker::before { content:''; display:block; width:18px; height:1px; background:#B0B0B0; }
 .co-title {
   font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:700;
   color:white; line-height:1.1; letter-spacing:-0.01em;
 }
-.co-title em { font-style:italic; color:#C4A35A; }
+.co-title em { font-style:italic; color:#D0D0D0; }
 .co-sub {
   font-family:'Outfit',sans-serif; font-size:12px;
   color:rgba(255,255,255,0.4); margin-top:6px; line-height:1.5;
@@ -1719,13 +1737,13 @@ body {
 }
 .talla-btn:active { transform:scale(0.97); }
 .talla-btn.sel {
-  background:#0e1828; border-color:#C4A35A;
-  box-shadow:0 4px 16px rgba(18,28,46,0.3);
+  background:#0A0A0A; border-color:#D0D0D0;
+  box-shadow:0 4px 16px rgba(10,10,10,0.3);
 }
 .tb-sz {
-  font-family:'Cormorant Garamond',serif; font-size:24px; font-weight:700; color:#121C2E; line-height:1;
+  font-family:'Cormorant Garamond',serif; font-size:24px; font-weight:700; color:#0A0A0A; line-height:1;
 }
-.talla-btn.sel .tb-sz { color:#C4A35A; }
+.talla-btn.sel .tb-sz { color:#D0D0D0; }
 .tb-lbl {
   font-family:'Outfit',sans-serif; font-size:9px; color:rgba(0,0,0,0.3);
   text-transform:uppercase; letter-spacing:0.05em; margin-top:2px;
@@ -1750,13 +1768,13 @@ body {
 .cat-label {
   padding:5px 7px 7px;
   font-family:'Outfit',sans-serif; font-size:9.5px; font-weight:500;
-  color:#121C2E; line-height:1.2; text-transform:capitalize;
+  color:#0A0A0A; line-height:1.2; text-transform:capitalize;
 }
 .catalog-note {
   margin:10px 24px 0;
-  background:rgba(154,123,60,0.07); border:1px solid rgba(154,123,60,0.18);
+  background:rgba(160,160,160,0.07); border:1px solid rgba(160,160,160,0.18);
   border-radius:8px; padding:10px 14px;
-  font-family:'Outfit',sans-serif; font-size:11.5px; color:#7a7060; line-height:1.5;
+  font-family:'Outfit',sans-serif; font-size:11.5px; color:#888888; line-height:1.5;
   display:flex; align-items:center; gap:8px;
 }
 
@@ -1769,12 +1787,12 @@ body {
 .cat-divider:not(:first-child) { padding-top: 14px; }
 .cat-divider .cd-line {
   flex:1; height:1px;
-  background: linear-gradient(90deg, transparent, rgba(154,123,60,0.35), transparent);
+  background: linear-gradient(90deg, transparent, rgba(160,160,160,0.35), transparent);
 }
 .cat-divider .cd-title {
   font-family:'Cormorant Garamond', serif;
   font-size: 15px; font-weight: 600; font-style: italic;
-  color: #9A7B3C; letter-spacing: 0.5px;
+  color: #B0B0B0; letter-spacing: 0.5px;
   white-space: nowrap;
 }
 /* Separador más compacto dentro del grid de selección por camisa */
@@ -1786,12 +1804,12 @@ body {
 .shirt-divider:not(:first-child) { padding-top: 10px; }
 .shirt-divider .sd-line {
   flex:1; height:1px;
-  background: linear-gradient(90deg, transparent, rgba(154,123,60,0.35), transparent);
+  background: linear-gradient(90deg, transparent, rgba(160,160,160,0.35), transparent);
 }
 .shirt-divider .sd-title {
   font-family:'Cormorant Garamond', serif;
   font-size: 13px; font-weight: 600; font-style: italic;
-  color: #9A7B3C; letter-spacing: 0.4px;
+  color: #B0B0B0; letter-spacing: 0.4px;
   white-space: nowrap;
 }
 
@@ -1807,14 +1825,14 @@ body {
   display:flex; align-items:center; gap:14px; position:relative;
 }
 .pk-card:active { transform:scale(0.99); }
-.pk-card.sel { background:#0e1828; border-color:#C4A35A; }
+.pk-card.sel { background:#0A0A0A; border-color:#D0D0D0; }
 .pk-feat {
-  border-color:#9A7B3C; background:#0e1828;
-  box-shadow:0 6px 24px rgba(18,28,46,0.2);
+  border-color:#B0B0B0; background:#0A0A0A;
+  box-shadow:0 6px 24px rgba(10,10,10,0.2);
 }
 .pk-feat-badge {
   position:absolute; top:-11px; left:50%; transform:translateX(-50%);
-  background:linear-gradient(135deg,#9A7B3C,#C4A35A); color:#121C2E;
+  background:linear-gradient(135deg,#B0B0B0,#D0D0D0); color:#0A0A0A;
   font-family:'Outfit',sans-serif; font-size:9px; font-weight:700;
   padding:3px 12px; border-radius:99px; white-space:nowrap;
 }
@@ -1823,20 +1841,20 @@ body {
 .pk-name {
   font-family:'Cormorant Garamond',serif; font-size:21px; font-weight:700; line-height:1;
 }
-.pk-name-l { color:#121C2E; }
+.pk-name-l { color:#0A0A0A; }
 .pk-name-d { color:white; }
 .pk-card.sel .pk-name-l { color:white; }
 .pk-tag {
   font-family:'Outfit',sans-serif; font-size:10.5px; margin-top:2px;
 }
-.pk-tag-l { color:#7a7060; }
+.pk-tag-l { color:#888888; }
 .pk-tag-d { color:rgba(255,255,255,0.4); }
 .pk-card.sel .pk-tag-l { color:rgba(255,255,255,0.4); }
 .pk-price-row { display:flex; align-items:flex-end; gap:6px; margin-top:6px; }
 .pk-price {
   font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:700; line-height:1;
 }
-.pk-price-l { color:#121C2E; }
+.pk-price-l { color:#0A0A0A; }
 .pk-price-d { color:white; }
 .pk-card.sel .pk-price-l { color:white; }
 .pk-old {
@@ -1849,36 +1867,36 @@ body {
 .pk-unit {
   font-family:'Outfit',sans-serif; font-size:10px; margin-top:1px;
 }
-.pk-unit-l { color:#7a7060; }
-.pk-unit-d { color:#C4A35A; font-weight:500; }
-.pk-card.sel .pk-unit-l { color:#C4A35A; font-weight:500; }
+.pk-unit-l { color:#888888; }
+.pk-unit-d { color:#D0D0D0; font-weight:500; }
+.pk-card.sel .pk-unit-l { color:#D0D0D0; font-weight:500; }
 .pk-check {
   width:24px; height:24px; border-radius:50%; border:2px solid rgba(0,0,0,0.15);
   display:flex; align-items:center; justify-content:center; font-size:11px;
   color:transparent; transition:all 0.15s; flex-shrink:0;
 }
-.pk-card.sel .pk-check { background:#C4A35A; border-color:#C4A35A; color:#121C2E; }
+.pk-card.sel .pk-check { background:#D0D0D0; border-color:#D0D0D0; color:#0A0A0A; }
 
 /* PER-SHIRT SELECTION */
 .shirt-step-header {
   margin:16px 24px 0;
-  background:#0e1828; border-radius:10px; padding:12px 16px;
+  background:#0A0A0A; border-radius:10px; padding:12px 16px;
   display:flex; align-items:center; justify-content:space-between;
 }
 .ssh-left .ssh-lbl {
   font-family:'Outfit',sans-serif; font-size:9px; font-weight:600;
-  color:#9A7B3C; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:2px;
+  color:#B0B0B0; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:2px;
 }
 .ssh-left .ssh-title {
   font-family:'Cormorant Garamond',serif; font-size:18px; font-weight:700; color:white;
 }
 .ssh-pill {
-  background:rgba(154,123,60,0.2); border:1px solid rgba(154,123,60,0.3);
+  background:rgba(160,160,160,0.2); border:1px solid rgba(160,160,160,0.3);
   border-radius:8px; padding:6px 10px; text-align:center;
 }
 .ssh-pill-n {
   font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:700;
-  color:#C4A35A; line-height:1; display:block;
+  color:#D0D0D0; line-height:1; display:block;
 }
 .ssh-pill-lbl {
   font-family:'Outfit',sans-serif; font-size:8.5px; color:rgba(255,255,255,0.3);
@@ -1892,11 +1910,11 @@ body {
 .tp-btn {
   background:white; border:1.5px solid rgba(0,0,0,0.1);
   border-radius:8px; padding:8px 14px; cursor:pointer;
-  font-family:'Cormorant Garamond',serif; font-size:18px; font-weight:700; color:#121C2E;
+  font-family:'Cormorant Garamond',serif; font-size:18px; font-weight:700; color:#0A0A0A;
   transition:all 0.15s;
 }
 .tp-btn.sel {
-  background:#0e1828; border-color:#C4A35A; color:#C4A35A;
+  background:#0A0A0A; border-color:#D0D0D0; color:#D0D0D0;
 }
 
 /* Shirt selection grid */
@@ -1911,7 +1929,7 @@ body {
   position:relative;
 }
 .si:active { transform:scale(0.97); }
-.si.sel { border-color:#C4A35A; box-shadow:0 4px 14px rgba(154,123,60,0.3); }
+.si.sel { border-color:#D0D0D0; box-shadow:0 4px 14px rgba(160,160,160,0.3); }
 .si.dis { opacity:0.3; cursor:not-allowed; pointer-events:none; }
 .si-img {
   width:100%; height:82px;
@@ -1920,12 +1938,12 @@ body {
 .si-name {
   padding:5px 7px 7px;
   font-family:'Outfit',sans-serif; font-size:9.5px; font-weight:500;
-  color:#121C2E; line-height:1.2; text-transform:capitalize;
+  color:#0A0A0A; line-height:1.2; text-transform:capitalize;
 }
 .si-ck {
   position:absolute; top:4px; right:4px;
   width:18px; height:18px; border-radius:50%;
-  background:#C4A35A; color:#121C2E;
+  background:#D0D0D0; color:#0A0A0A;
   display:flex; align-items:center; justify-content:center;
   font-size:9px; font-weight:700; opacity:0; transition:opacity 0.15s;
 }
@@ -1935,26 +1953,26 @@ body {
 .form-wrap { padding:20px 24px 0; }
 .f-label {
   display:block; font-family:'Outfit',sans-serif; font-size:9.5px; font-weight:600;
-  text-transform:uppercase; letter-spacing:0.1em; color:#7a7060; margin-bottom:5px;
+  text-transform:uppercase; letter-spacing:0.1em; color:#888888; margin-bottom:5px;
 }
 .f-input {
   width:100%; background:white; border:1.5px solid rgba(0,0,0,0.09);
   border-radius:8px; padding:13px 14px; margin-bottom:12px;
-  font-family:'Outfit',sans-serif; font-size:14px; color:#121C2E;
+  font-family:'Outfit',sans-serif; font-size:14px; color:#0A0A0A;
   outline:none; transition:border-color 0.15s; -webkit-appearance:none;
 }
-.f-input:focus { border-color:#9A7B3C; }
+.f-input:focus { border-color:#B0B0B0; }
 .f-input::placeholder { color:rgba(0,0,0,0.22); }
 .f-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
 
 .order-box {
   margin:14px 24px 0;
-  background:#0e1828; border-radius:12px; padding:16px 18px;
-  border:1px solid rgba(154,123,60,0.2);
+  background:#0A0A0A; border-radius:12px; padding:16px 18px;
+  border:1px solid rgba(160,160,160,0.2);
 }
 .ob-title {
   font-family:'Outfit',sans-serif; font-size:9px; font-weight:600;
-  text-transform:uppercase; letter-spacing:0.12em; color:#9A7B3C;
+  text-transform:uppercase; letter-spacing:0.12em; color:#B0B0B0;
   padding-bottom:10px; margin-bottom:10px; border-bottom:1px solid rgba(255,255,255,0.07);
 }
 .ob-row {
@@ -1972,7 +1990,7 @@ body {
   text-transform:uppercase; letter-spacing:0.08em; color:rgba(255,255,255,0.4);
 }
 .ob-total-val {
-  font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:700; color:#C4A35A;
+  font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:700; color:#D0D0D0;
 }
 .ob-note {
   text-align:center; font-family:'Outfit',sans-serif;
@@ -1989,30 +2007,30 @@ body {
 .co-back {
   background:white; border:1.5px solid rgba(0,0,0,0.12);
   border-radius:8px; padding:13px 16px;
-  font-family:'Outfit',sans-serif; font-size:13px; font-weight:600; color:#121C2E;
+  font-family:'Outfit',sans-serif; font-size:13px; font-weight:600; color:#0A0A0A;
   cursor:pointer; white-space:nowrap;
 }
 .co-next {
-  flex:1; background:linear-gradient(135deg,#9A7B3C,#C4A35A);
+  flex:1; background:linear-gradient(135deg,#B0B0B0,#D0D0D0);
   border:none; border-radius:8px; padding:14px;
   font-family:'Outfit',sans-serif; font-size:13px; font-weight:700;
-  color:#121C2E; cursor:pointer; letter-spacing:0.04em; text-transform:uppercase;
+  color:#0A0A0A; cursor:pointer; letter-spacing:0.04em; text-transform:uppercase;
   display:flex; align-items:center; justify-content:center; gap:8px;
-  box-shadow:0 4px 16px rgba(154,123,60,0.3); transition:opacity 0.15s;
+  box-shadow:0 4px 16px rgba(160,160,160,0.3); transition:opacity 0.15s;
 }
 .co-next:disabled { opacity:0.38; cursor:not-allowed; }
 
 /* THANK YOU + ORDER BUMPS */
 .ty-screen {
-  display:none; flex-direction:column; flex:1; background:#F5F0E8;
+  display:none; flex-direction:column; flex:1; background:#F5F5F5;
 }
 .ty-screen.act { display:flex; }
 .ty-hero {
-  background:#0e1828; padding:36px 28px 32px; text-align:center;
+  background:#0A0A0A; padding:36px 28px 32px; text-align:center;
 }
 .ty-check {
   width:64px; height:64px; border-radius:50%;
-  background:rgba(154,123,60,0.15); border:2px solid #C4A35A;
+  background:rgba(160,160,160,0.15); border:2px solid #D0D0D0;
   display:flex; align-items:center; justify-content:center;
   font-size:26px; margin:0 auto 18px;
 }
@@ -2020,7 +2038,7 @@ body {
   font-family:'Cormorant Garamond',serif; font-size:30px; font-weight:700;
   color:white; line-height:1.1; margin-bottom:8px;
 }
-.ty-title em { font-style:italic; color:#C4A35A; }
+.ty-title em { font-style:italic; color:#D0D0D0; }
 .ty-sub {
   font-family:'Outfit',sans-serif; font-size:12.5px;
   color:rgba(255,255,255,0.45); line-height:1.6; max-width:280px; margin:0 auto;
@@ -2035,25 +2053,25 @@ body {
 }
 .tyd-title {
   font-family:'Outfit',sans-serif; font-size:9.5px; font-weight:700;
-  text-transform:uppercase; letter-spacing:0.12em; color:#9A7B3C;
+  text-transform:uppercase; letter-spacing:0.12em; color:#B0B0B0;
   margin-bottom:10px;
 }
 .tyd-row {
   display:flex; justify-content:space-between;
   font-family:'Outfit',sans-serif; font-size:12px; margin-bottom:5px;
 }
-.tyd-lbl { color:#7a7060; }
-.tyd-val { color:#121C2E; font-weight:500; text-align:right; max-width:58%; line-height:1.4; }
+.tyd-lbl { color:#888888; }
+.tyd-val { color:#0A0A0A; font-weight:500; text-align:right; max-width:58%; line-height:1.4; }
 .tyd-total {
   display:flex; justify-content:space-between; align-items:center;
   margin-top:10px; padding-top:10px; border-top:1px solid rgba(0,0,0,0.07);
 }
 .tyd-total-lbl {
   font-family:'Outfit',sans-serif; font-size:10px; font-weight:700;
-  text-transform:uppercase; letter-spacing:0.08em; color:#7a7060;
+  text-transform:uppercase; letter-spacing:0.08em; color:#888888;
 }
 .tyd-total-val {
-  font-family:'Cormorant Garamond',serif; font-size:26px; font-weight:700; color:#9A7B3C;
+  font-family:'Cormorant Garamond',serif; font-size:26px; font-weight:700; color:#B0B0B0;
 }
 
 /* ORDER BUMPS */
@@ -2076,13 +2094,13 @@ body {
   border-bottom:1px solid #f0ece4;
 }
 .ob-admin-name {
-  font-family:'Cormorant Garamond',serif; font-size:17px; font-weight:700; color:#0e1828; flex:1;
+  font-family:'Cormorant Garamond',serif; font-size:17px; font-weight:700; color:#0A0A0A; flex:1;
 }
 .ob-admin-name[contenteditable="true"] {
-  outline:none; border-bottom:1px dashed #C4A35A; cursor:text;
+  outline:none; border-bottom:1px dashed #D0D0D0; cursor:text;
 }
 .ob-price-row { display:flex; align-items:center; gap:8px; margin-top:3px; }
-.ob-price-now { font-family:'Outfit',sans-serif; font-size:18px; font-weight:800; color:#9A7B3C; }
+.ob-price-now { font-family:'Outfit',sans-serif; font-size:18px; font-weight:800; color:#B0B0B0; }
 .ob-price-was { font-family:'Outfit',sans-serif; font-size:12px; color:#aaa; text-decoration:line-through; }
 .ob-price-save { background:#C0392B; color:white; font-family:'Outfit',sans-serif; font-size:10px; font-weight:700; border-radius:4px; padding:2px 6px; }
 
@@ -2108,11 +2126,11 @@ body {
   transition:border-color .15s;
 }
 .ob-thumb img { width:100%; height:100%; object-fit:cover; display:block; }
-.ob-thumb.sel { border-color:#C4A35A; }
+.ob-thumb.sel { border-color:#D0D0D0; }
 .ob-thumb-add {
   width:52px; height:52px; border-radius:7px;
-  border:2px dashed #C4A35A; display:flex; align-items:center;
-  justify-content:center; cursor:pointer; color:#C4A35A; font-size:22px;
+  border:2px dashed #D0D0D0; display:flex; align-items:center;
+  justify-content:center; cursor:pointer; color:#D0D0D0; font-size:22px;
   flex-shrink:0; background:#fdf9f2;
 }
 
@@ -2120,7 +2138,7 @@ body {
 .ob-select-area { padding:0 16px 12px; }
 .ob-select-label {
   font-family:'Outfit',sans-serif; font-size:11px; font-weight:600;
-  color:#7a7060; text-transform:uppercase; letter-spacing:.06em; margin-bottom:6px;
+  color:#888888; text-transform:uppercase; letter-spacing:.06em; margin-bottom:6px;
 }
 .ob-tallas-row { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
 .ob-talla-btn {
@@ -2128,21 +2146,21 @@ body {
   font-family:'Outfit',sans-serif; font-size:12px; font-weight:600; color:#4a4030;
   background:white; cursor:pointer; transition:all .15s;
 }
-.ob-talla-btn.sel { background:#0e1828; color:#C4A35A; border-color:#C4A35A; }
+.ob-talla-btn.sel { background:#0A0A0A; color:#D0D0D0; border-color:#D0D0D0; }
 .ob-talla-btn.agotado { opacity:.4; cursor:not-allowed; text-decoration:line-through; }
 
 /* Quantity */
 .ob-qty-row { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
-.ob-qty-label { font-family:'Outfit',sans-serif; font-size:12px; color:#7a7060; font-weight:600; }
+.ob-qty-label { font-family:'Outfit',sans-serif; font-size:12px; color:#888888; font-weight:600; }
 .ob-qty-ctrl { display:flex; align-items:center; gap:0; border:1.5px solid #e0d8cc; border-radius:8px; overflow:hidden; }
 .ob-qty-btn {
   width:32px; height:32px; background:#f7f3ed; border:none; cursor:pointer;
-  font-size:16px; font-weight:700; color:#0e1828; display:flex; align-items:center; justify-content:center;
+  font-size:16px; font-weight:700; color:#0A0A0A; display:flex; align-items:center; justify-content:center;
 }
 .ob-qty-btn:active { background:#e8e2d8; }
 .ob-qty-num {
   width:32px; height:32px; text-align:center; border:none; outline:none;
-  font-family:'Outfit',sans-serif; font-size:14px; font-weight:700; color:#0e1828;
+  font-family:'Outfit',sans-serif; font-size:14px; font-weight:700; color:#0A0A0A;
   background:white;
 }
 
@@ -2150,7 +2168,7 @@ body {
 .ob-add-more {
   display:flex; align-items:center; gap:6px; cursor:pointer;
   font-family:'Outfit',sans-serif; font-size:12px; font-weight:700;
-  color:#C4A35A; margin-bottom:12px; padding:0 16px;
+  color:#D0D0D0; margin-bottom:12px; padding:0 16px;
 }
 .ob-extra-selections { padding:0 16px; }
 .ob-extra-item {
@@ -2165,7 +2183,7 @@ body {
 /* CTA */
 .ob-cta-btn {
   display:block; width:calc(100% - 32px); margin:0 16px 16px;
-  background:linear-gradient(135deg,#9A7B3C,#C4A35A);
+  background:linear-gradient(135deg,#B0B0B0,#D0D0D0);
   color:white; font-family:'Outfit',sans-serif; font-size:14px; font-weight:700;
   border:none; border-radius:10px; padding:14px; text-align:center; cursor:pointer;
   transition:opacity .2s; letter-spacing:.03em;
@@ -2180,7 +2198,7 @@ body {
   width:calc(100% - 40px);
   background:white; border:1.5px solid rgba(0,0,0,0.1);
   border-radius:8px; padding:14px;
-  font-family:'Outfit',sans-serif; font-size:13px; font-weight:600; color:#121C2E;
+  font-family:'Outfit',sans-serif; font-size:13px; font-weight:600; color:#0A0A0A;
   cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px;
 }
 
@@ -2194,7 +2212,7 @@ body {
 }
 .lb-overlay.act { display:flex; }
 .lb-box {
-  background:#F5F0E8; border-radius:20px; overflow:hidden;
+  background:#F5F5F5; border-radius:20px; overflow:hidden;
   width:100%; max-width:340px;
   box-shadow:0 24px 60px rgba(0,0,0,0.5);
   animation:lbIn 0.22s ease;
@@ -2223,12 +2241,12 @@ body {
 }
 .lb-name {
   font-family:'Cormorant Garamond',serif;
-  font-size:22px; font-weight:700; color:#121C2E; margin-bottom:4px;
+  font-size:22px; font-weight:700; color:#0A0A0A; margin-bottom:4px;
 }
 .lb-note {
-  font-family:'Outfit',sans-serif; font-size:11.5px; color:#7a7060; line-height:1.5;
+  font-family:'Outfit',sans-serif; font-size:11.5px; color:#888888; line-height:1.5;
 }
-.lb-note strong { color:#121C2E; font-weight:600; }
+.lb-note strong { color:#0A0A0A; font-weight:600; }
 
 /* CARRUSEL VARIEDAD */
 .carrusel-section { width:100%; padding:28px 16px 8px; background: var(--ivory); }
@@ -2249,7 +2267,7 @@ body {
 .sending-ov.act { display:flex; }
 .spinner {
   width:38px; height:38px; border-radius:50%;
-  border:3px solid rgba(154,123,60,0.2); border-top-color:#9A7B3C;
+  border:3px solid rgba(160,160,160,0.2); border-top-color:#B0B0B0;
   animation:spin 0.8s linear infinite;
 }
 @keyframes spin { to { transform:rotate(360deg); } }
@@ -2276,7 +2294,7 @@ body {
   <!-- SENDING -->
   <div class="sending-ov" id="sendingOv">
     <div class="spinner"></div>
-    <p style="font-family:'Outfit',sans-serif;font-size:13px;color:#7a7060;">Enviando pedido...</p>
+    <p style="font-family:'Outfit',sans-serif;font-size:13px;color:#888888;">Enviando pedido...</p>
   </div>
 
   <!-- PROGRESS -->
@@ -2306,13 +2324,13 @@ body {
       <div class="talla-btn" onclick="pickTallaGeneral(this,'5XL')"><div class="tb-sz">5XL</div><div class="tb-lbl">50–52</div></div>
     </div>
     <div style="padding:12px 24px 0;">
-      <div class="catalog-note">📏 ¿Entre tallas? Elige la <strong style="color:#121C2E;">talla mayor</strong> — nuestro tallaje es generoso.</div>
+      <div class="catalog-note">📏 ¿Entre tallas? Elige la <strong style="color:#0A0A0A;">talla mayor</strong> — nuestro tallaje es generoso.</div>
       <div style="text-align:center;margin-top:12px;">
         <a onclick="if(window.fbq)fbq('track','Contact')" href="https://wa.me/573207544636?text=Hola,%20no%20s%C3%A9%20mi%20talla%20de%20camisa,%20me%20ayudan%3F" target="_blank" rel="noopener" style="font-family:'Outfit',sans-serif;font-size:12.5px;color:#128C7E;font-weight:700;text-decoration:none;">💬 ¿No sabes tu talla? Escríbenos por WhatsApp</a>
       </div>
     </div>
     <div style="padding:14px 24px 2px;">
-      <label for="earlyPhone" style="display:block;text-align:center;font-family:'Outfit',sans-serif;font-size:12px;color:#7a7060;margin-bottom:6px;">📱 Déjanos tu celular y te <strong style="color:#121C2E;">guardamos el descuento</strong> <span style="opacity:.6;">(opcional)</span></label>
+      <label for="earlyPhone" style="display:block;text-align:center;font-family:'Outfit',sans-serif;font-size:12px;color:#888888;margin-bottom:6px;">📱 Déjanos tu celular y te <strong style="color:#0A0A0A;">guardamos el descuento</strong> <span style="opacity:.6;">(opcional)</span></label>
       <input id="earlyPhone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="Ej: 300 123 4567" oninput="captureEarlyPhone(this)" style="width:100%;max-width:280px;margin:0 auto;display:block;padding:11px 14px;border:1px solid #d8cfc0;border-radius:10px;font-family:'Outfit',sans-serif;font-size:15px;text-align:center;box-sizing:border-box;" />
     </div>
     <div style="flex:1;"></div>
@@ -2321,13 +2339,13 @@ body {
   <!-- PANEL 2: VER CATÁLOGO (read-only) -->
   <div class="co-panel" id="pnl2">
     <div class="co-head">
-      <div class="co-kicker">Talla <span id="pnl2talla" style="color:#C4A35A;"></span> disponible</div>
+      <div class="co-kicker">Talla <span id="pnl2talla" style="color:#D0D0D0;"></span> disponible</div>
       <div class="co-title">Diseños<br><em>disponibles</em></div>
       <div class="co-sub">Estos son los diseños en tu talla. Elige tu pack en el siguiente paso.</div>
     </div>
     <div class="catalog-scroll" id="catalogGrid"></div>
     <div style="padding:10px 24px 0;">
-      <div class="catalog-note">👀 Solo visualización — en el siguiente paso podrás <strong style="color:#121C2E;">elegir tus camisas.</strong></div>
+      <div class="catalog-note">👀 Solo visualización — en el siguiente paso podrás <strong style="color:#0A0A0A;">elegir tus camisas.</strong></div>
     </div>
     <div style="flex:1;"></div>
   </div>
@@ -2631,7 +2649,7 @@ function buildCatalog() {
   grid.innerHTML = '';
   const disponibles = CATALOG.filter(c => hasTalla(c, S.talla));
   if (disponibles.length === 0) {
-    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:20px;font-family:Outfit,sans-serif;font-size:13px;color:#7a7060;">No hay camisas disponibles en talla ' + S.talla + ' en este momento.</div>';
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:20px;font-family:Outfit,sans-serif;font-size:13px;color:#888888;">No hay camisas disponibles en talla ' + S.talla + ' en este momento.</div>';
     return;
   }
   // Separar por tipo: manga larga primero, manga corta después
@@ -2793,7 +2811,7 @@ function buildPerShirtGrid() {
   grid.innerHTML = '';
   const disponibles = CATALOG.filter(c => hasTalla(c, S.curShirtTalla));
   if (disponibles.length === 0) {
-    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:16px;font-family:Outfit,sans-serif;font-size:12px;color:#7a7060;">Sin stock en talla ' + S.curShirtTalla + '. Elige otra talla.</div>';
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:16px;font-family:Outfit,sans-serif;font-size:12px;color:#888888;">Sin stock en talla ' + S.curShirtTalla + '. Elige otra talla.</div>';
     document.getElementById('coNextBtn').disabled = true;
     return;
   }
@@ -3573,11 +3591,11 @@ document.addEventListener('DOMContentLoaded', function() {
 .wa-float { position:fixed; right:16px; bottom:88px; z-index:9998; width:54px; height:54px; border-radius:50%; background:#25D366; box-shadow:0 4px 14px rgba(0,0,0,0.28); display:flex; align-items:center; justify-content:center; }
 .wa-float svg { width:30px; height:30px; fill:#fff; }
 @media (min-width:768px){ .wa-float { bottom:24px; } }
-.sticky-cta { position:fixed; left:0; right:0; bottom:0; z-index:9997; display:flex; align-items:center; gap:12px; padding:9px 14px calc(9px + env(safe-area-inset-bottom)); background:#0e1828; box-shadow:0 -4px 16px rgba(0,0,0,0.25); }
+.sticky-cta { position:fixed; left:0; right:0; bottom:0; z-index:9997; display:flex; align-items:center; gap:12px; padding:9px 14px calc(9px + env(safe-area-inset-bottom)); background:#0A0A0A; box-shadow:0 -4px 16px rgba(0,0,0,0.25); }
 .sticky-cta-price { display:flex; flex-direction:column; line-height:1.15; color:#fff; font-family:'Outfit',sans-serif; }
-.sticky-cta-price strong { font-size:15px; color:#C4A35A; }
+.sticky-cta-price strong { font-size:15px; color:#D0D0D0; }
 .sticky-cta-price span { font-size:10.5px; color:rgba(255,255,255,0.65); }
-.sticky-cta-btn { margin-left:auto; background:#C4A35A; color:#0e1828; border:none; border-radius:10px; padding:12px 20px; font-family:'Outfit',sans-serif; font-size:14px; font-weight:700; cursor:pointer; white-space:nowrap; }
+.sticky-cta-btn { margin-left:auto; background:#D0D0D0; color:#0A0A0A; border:none; border-radius:10px; padding:12px 20px; font-family:'Outfit',sans-serif; font-size:14px; font-weight:700; cursor:pointer; white-space:nowrap; }
 @media (min-width:768px){ .sticky-cta { display:none; } }
 body.co-open .sticky-cta, body.co-open .wa-float { display:none !important; }
 </style>
