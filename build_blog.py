@@ -151,7 +151,7 @@ def build_article_schema(post: dict) -> dict:
         "publisher": {
             "@type": "Organization",
             "name": "Camisas Colombia",
-            "logo": {"@type": "ImageObject", "url": "https://media.paquetecompleto.com.co/landing/logo.png"}
+            "logo": {"@type": "ImageObject", "url": "https://media.camisascolombia.com/landing/logo.png"}
         },
         "mainEntityOfPage": {"@type": "WebPage", "@id": f"{BASE_URL}/blog/{post['slug']}"},
         "articleSection": post["category"],
@@ -417,7 +417,7 @@ def render_index(posts: list) -> str:
 <meta property="og:title" content="Blog Camisas Colombia">
 <meta property="og:description" content="Guías de tallas, estilo, materiales y cuidados de camisas polo en Colombia.">
 <meta property="og:url" content="{BASE_URL}/blog">
-<meta property="og:image" content="https://media.paquetecompleto.com.co/landing/hero-camisa.jpg">
+<meta property="og:image" content="https://media.camisascolombia.com/landing/hero-camisa.jpg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
