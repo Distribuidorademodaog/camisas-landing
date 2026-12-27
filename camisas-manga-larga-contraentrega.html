@@ -3713,7 +3713,14 @@ body.co-open .sticky-cta, body.co-open .wa-float { display:none !important; }
   var b = document.getElementById('coNextBtn');
   if (!b || !window.MutationObserver) return;
   function marcar() {
-    var on = !b.disabled && /^\s*Siguiente camisa/i.test(b.textContent || '');
+    var txt = b.textContent || '', on = false;
+    if (!b.disabled) {
+      if (/^\s*Siguiente camisa/i.test(txt)) on = true;
+      // ultima camisa: el boton dice Continuar (solo en los pasos de camisa, no en talla/pack)
+      else if (/^\s*Continuar/i.test(txt)) {
+        try { on = currentStep >= STEP_SHIRT && currentStep < STEP_SHIRT + S.packQty; } catch (e) {}
+      }
+    }
     if (b.classList.contains('co-next-pulse') !== on) b.classList.toggle('co-next-pulse', on);
   }
   new MutationObserver(marcar).observe(b, { attributes: true, attributeFilter: ['disabled'],
