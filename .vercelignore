@@ -1,0 +1,16 @@
+# Código fuente, datos de generación y notas internas: no se publican (2026-12-27).
+# OJO: llms.txt, llms-full.txt, ai/, .well-known/, feed.xml, sitemap.xml y la clave
+# de IndexNow (*.txt en la raíz) SÍ deben publicarse: no añadir *.txt ni *.json global.
+*.py
+*.md
+__pycache__/
+_blog/
+_cities/
+_landings/
+_medicion/
+output/
+src/google-contacts.js
+cities.json
+pillars.json
+posts.json
+*.bak*
