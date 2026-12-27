@@ -2046,6 +2046,19 @@ body {
   box-shadow:0 4px 16px rgba(160,160,160,0.3); transition:opacity 0.15s;
 }
 .co-next:disabled { opacity:0.38; cursor:not-allowed; }
+/* Siguiente camisa: azul oscuro y palpitando tras elegir la camisa (2026-12-27) */
+.co-next.co-next-pulse {
+  background:#0F1A2E; color:#fff; box-shadow:0 0 0 0 rgba(15,26,46,0.55);
+  animation:coNextPulse 1.1s ease-in-out infinite;
+}
+@keyframes coNextPulse {
+  0%,100% { transform:scale(1);    background:#0F1A2E; box-shadow:0 0 0 0 rgba(37,99,235,0.6); }
+  50%     { transform:scale(1.05); background:#1D4ED8; box-shadow:0 0 0 8px rgba(37,99,235,0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .co-next.co-next-pulse { animation:coNextBlink 1.4s steps(2,start) infinite; }
+  @keyframes coNextBlink { to { background:#1D4ED8; } }
+}
 
 /* THANK YOU + ORDER BUMPS */
 .ty-screen {
@@ -3688,6 +3701,20 @@ body.co-open .sticky-cta, body.co-open .wa-float { display:none !important; }
   if(!('IntersectionObserver' in window)){ vids.forEach(load); return; }
   var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ load(e.target); io.unobserve(e.target); } }); }, {rootMargin:'300px'});
   function _sv(){vids.forEach(function(v){ io.observe(v); });}if(document.readyState==="complete"){setTimeout(_sv,700);}else{addEventListener("load",function(){setTimeout(_sv,700);});}
+})();
+</script>
+<script>
+// Siguiente camisa: azul oscuro y palpitando cuando ya se eligio la camisa (2026-12-27)
+(function () {
+  var b = document.getElementById('coNextBtn');
+  if (!b || !window.MutationObserver) return;
+  function marcar() {
+    var on = !b.disabled && /^\s*Siguiente camisa/i.test(b.textContent || '');
+    if (b.classList.contains('co-next-pulse') !== on) b.classList.toggle('co-next-pulse', on);
+  }
+  new MutationObserver(marcar).observe(b, { attributes: true, attributeFilter: ['disabled'],
+                                            childList: true, characterData: true, subtree: true });
+  marcar();
 })();
 </script>
 </body>
