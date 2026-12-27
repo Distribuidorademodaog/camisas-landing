@@ -47,9 +47,25 @@ JS = """<script>
       else if (/^\\s*Continuar/i.test(txt)) {
         try { on = currentStep >= STEP_SHIRT && currentStep < STEP_SHIRT + S.packQty; } catch (e) {}
       }
+      // formulario: Confirmar pedido palpita cuando los datos obligatorios estan completos
+      else if (/Confirmar pedido/i.test(txt)) on = datosCompletos();
     }
     if (b.classList.contains('co-next-pulse') !== on) b.classList.toggle('co-next-pulse', on);
   }
+  function datosCompletos() {
+    var ids = ['f_nombre', 'f_cedula', 'f_ciudad', 'f_barrio', 'f_direccion', 'f_celular'];
+    for (var i = 0; i < ids.length; i++) {
+      var el = document.getElementById(ids[i]);
+      if (!el || el.offsetParent === null) continue;   // campo que esta pagina no pide
+      var val = (el.value || '').trim();
+      if (!val) return false;
+      if (ids[i] === 'f_celular' && val.replace(/\\D/g, '').length < 10) return false;
+    }
+    return !!document.getElementById('f_nombre') && !!document.getElementById('f_celular');
+  }
+  document.addEventListener('input', function (e) {
+    if (e.target && /^f_/.test(e.target.id || '')) marcar();
+  });
   new MutationObserver(marcar).observe(b, { attributes: true, attributeFilter: ['disabled'],
                                             childList: true, characterData: true, subtree: true });
   marcar();
