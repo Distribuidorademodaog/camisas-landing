@@ -4205,9 +4205,10 @@ function submitBump(bumpId) {
       nombre:    nombreCliente,
       celular:   celCliente,
       Correo:    correoCliente,
-      producto_upsell: firstLine.nombre || '',
-      color:     firstLine.color  || '',
-      talla:     firstLine.talla  || '',
+      // El correo solo tiene campos de UNA prenda: si hay cantidad >1 o varias lineas, van en el texto
+      producto_upsell: (firstLine.nombre || '') + (totalUnits > 1 ? ' x' + totalUnits : ''),
+      color:     lines.length > 1 ? lines.map(l => l.color + ' x' + l.qty).join(' + ') : (firstLine.color || ''),
+      talla:     lines.length > 1 ? lines.map(l => l.talla).join(' + ') : (firstLine.talla || ''),
       precio:    '$' + totalPrice.toLocaleString('es-CO'),
       cantidad:  totalUnits,
       detalle:   detalle
